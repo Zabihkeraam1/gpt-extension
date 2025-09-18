@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "ChatGPT API Bridge",
+  "version": "1.0",
+  "description": "Bridge between WebSocket server and ChatGPT",
+  "permissions": ["activeTab", "tabs", "scripting"],
+  "host_permissions": [
+    "http://localhost:3000/*",
+    "https://chat.openai.com/*",
+    "https://chatgpt.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://chat.openai.com/*", "https://chatgpt.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ChatGPT Bridge"
+  }
+}
